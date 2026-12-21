@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ご内覧のご予約｜ハウスドゥ 鳩ヶ谷坂下町</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{color-scheme:light;--navy:#004387;--blue:#006ac9;--blue-weak:#e8f1fb;--red:#e30b17;--ink:#202020;--sub:#555;--line:#d9dee5;--bg:#f6f6f6}
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  [hidden]{display:none!important}
+  header{background:var(--navy);padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:10px}
+  header img{height:26px;width:auto;display:block}
+  header .store{color:#fff;font-weight:700;font-size:16px;letter-spacing:.05em}
+  .hero{background:var(--navy);color:#fff;text-align:center;padding:16px 16px 28px;border-top:1px solid rgba(255,255,255,.18)}
+  .hero h1{font-size:24px;line-height:1.3;margin:0}
+  main,#done{max-width:560px;margin:0 auto;padding:0 14px 40px}
+  .greet{background:#fff;border:2px solid var(--blue);border-radius:10px;padding:14px 16px;margin:-14px 0 16px;position:relative;font-size:15px;text-align:center}
+  .greet .ln{display:inline-block}
+  .prop{margin-top:6px;font-weight:700;color:var(--navy)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 16px;margin:0 0 14px}
+  main>.card:first-child{margin-top:-14px;position:relative}
+  .step{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:12px;color:var(--navy)}
+  .step.mt{margin-top:22px}
+  .num{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;display:grid;place-items:center;flex:none}
+  .days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .day{flex:0 0 auto;width:66px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px 0 6px;text-align:center;cursor:pointer;scroll-snap-align:start;font:inherit;color:inherit}
+  .day .md{display:block;font-size:17px;font-weight:700;line-height:1.3}
+  .day .wd{display:block;font-size:12px;color:var(--sub)}
+  .day .cnt{display:block;font-size:11px;color:var(--blue);margin-top:2px;font-weight:700}
+  .day.w6 .wd{color:#1d5fb0}.day.w0 .wd{color:var(--red)}
+  .day:disabled{opacity:.45;cursor:default;background:#f2f2f2}
+  .day:disabled .cnt{color:var(--sub)}
+  .day.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .day.on .wd,.day.on .cnt{color:#fff}
+  .times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .time{border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:8px;min-height:46px;font:inherit;font-weight:700;cursor:pointer}
+  .time.on{background:var(--blue);color:#fff}
+  .hint,.loading{color:var(--sub);font-size:14px;margin:4px 0;grid-column:1/-1}
+  form label{display:block;margin:0 0 14px;font-size:14px;font-weight:700}
+  .req{font-size:11px;font-weight:700;border-radius:3px;padding:1px 6px;margin-left:6px;vertical-align:1px;background:var(--red);color:#fff}
+  input,textarea{display:block;width:100%;margin-top:6px;border:1px solid #c5ccd6;border-radius:8px;padding:12px;font:inherit;font-size:16px;font-weight:400;background:#fff;color:var(--ink)}
+  input:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+  details{margin:0 0 14px;font-size:14px}
+  summary{cursor:pointer;color:var(--blue);font-weight:700;padding:6px 0}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .summary{background:var(--blue-weak);border-radius:8px;padding:12px;font-weight:700;text-align:center;margin:0 0 12px;color:var(--navy);font-size:17px}
+  .summary.empty{background:#efefef;color:var(--sub);font-weight:400;font-size:15px}
+  .err{color:var(--red);font-size:14px;margin:0 0 10px}
+  .err:empty{display:none}
+  .btn{display:block;width:100%;border:0;border-radius:8px;background:#3b8ed8;color:#fff;font:inherit;font-size:18px;font-weight:700;padding:15px;cursor:pointer}
+  .btn:disabled{opacity:.6;cursor:default}
+  #done{text-align:center;padding-top:28px}
+  #done h1{color:var(--navy);font-size:22px;margin:0 0 4px}
+  .msg{display:inline-block;text-align:left;margin:0}
+  .check{width:64px;height:64px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:34px;margin:0 auto 14px}
+  .when{font-size:20px;font-weight:700;margin:10px 0 16px;background:#fff;border:2px solid var(--blue);border-radius:10px;padding:12px}
+  footer{background:var(--navy);color:#fff;text-align:center;font-size:13px;padding:18px 16px 22px;line-height:1.8}
+  footer .fs{font-weight:700;font-size:15px}
+  footer a{color:#fff}
+</style>
+</head>
+<body>
+<header><img alt="HOUSEDO" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAAzAgMAAABQ5N0cAAAADFBMVEX///98ncEAQ4cAOoHgP8ZHAAAEnklEQVR42u2XQWhcRRjHf7PvvV3QpSzYNrTmkEO1ID28U0ArMiikooE+anarNUKLIKg9rJCCiIe9CIJCA9pWaKGURLS7KbyLB2/fQS855SCihd7aakiwr1Aj2d3seJi3u29etkkPPYlzWGbnzfzffP/v//1nnmry2FqB/z6W/xgw1AytEVhBZJa2z+zEO0EFR7/7qbq2DUu9UFPf58CO19h/Ps6hA6xJf43Qur6ex9pzUgjOi0NCLUbdixyOawCcsv+eOimw9s55UM3JidICtGdLC6g7dVA/Jux5Va2K/X2tDJQWJifsyk9C6L1pY/shAdTz42BX9fPYBfDqgDnjxPOlG3EIlG23cwbAmwXAzOU0UQTgD50Z8hoA3gA6++yuBiYFqhpu5bDGUR/M01vJDLXhVHNmtHLMPKgrUGwuwj/a4V7VKV5o15n7dDhWprB4o3kaCCJAAaxDaYGLwmJIoQEftzzoiYPlCYdbSkuSGTtCsMSNKzEUmgCtlDPUfMgqlECdlR6wEvpuPNOY+XA1M5bggYn7MJkAb0MHxqEooIU4zPJVRtWhQmf3KvPAB6NVDGNgNDxwuF9HAb9gssmyanGaLYK/wQiNgUTcPIYoAR/jrNzaVsrAXtutFIAI0JDkPMcHEsiKgnaUBxvWmDwJ1IEKdB2sGB8IspOpYM6N4Ks8JEClYasslhpF8gpcym3MiI3LSoaCZKPyq3AfkD5T8lI26va5owBUU5/xHMlk8uwD7RquDjJi3QQufREDvVqKB6ATOoCKLYIaYHUGKtxrxzOS2tJCe+7F/qxnQjD2bRVAf5ZuU8DsfnZEwDd5wQ3sQiym3ceuWIeA9soI++oC90ix5JHOtLYG5nL2laZcvZJiekDFKiri4UdNd3Ecbg1PjEFsR1LICEthFx8oNuF+5WEbW9ZCN51Fy9pXYOlX4hDrA90WbKTVDSZXzt3Fcdp6Y+g54aDCB/nuADp5hDvAsh55WGdVWwYVOtzrPqdu0XTnMbLNvjwZuAWsg3LyaKIRXgVweyiiVOt7Ld2zGakEMkITHdCJ44KboyynNGQOYvBcfVl3LqPC3SisoMZB6a0hd4dcrBWMtrsJUsdQoqwyE3dfXbw6FCXVbkFg2sXyMSswYWUzb/3/sCbn2QaI1JTAWD++Eqi6e8psgoQqJkjzGeLT+/oIoPTGwG96QHB8CpjFaOEBKj3YfPdQuBZ6DcbY0nItDOqUiD9/EB9DyaT1r7T9WhMo1oWowWrVvGz3mMXaajTu7ruTvu/uvmeFCUX7o69OEDgul5bAAYHbsPnhc2LlkeXLRJipWVQIpzFTT8M0woUTccpMTviXU7lcPAvFet5z/oSOvTn9Bh1LKMQwPQLrYAL00vo6IHmsDQ02dNs7KGYRQDW2Q+2/CmCfE1y2OgiqRSCoFlKvCq4kaU+9C8tRDAeFn6u5CN9fA+B3LUAtsVjLzU4MxaZZgptRrN5LAG7OLHHqrNC9fkz2X014Iv/dlGbir2/fFvXW1RhAuXOiWB23DjuzxMwSELwe71vb8XYv6g17jc9hUR2Ydb/Xn/lQsCi96G/D+v+bb+f2L02YfZvwgQhgAAAAAElFTkSuQmCC"><span class="store">鳩ヶ谷坂下町</span></header>
+
+<div id="main">
+  <div class="hero">
+    <h1>ご内覧のご予約</h1>
+  </div>
+  <main>
+    <div class="greet" id="greet" hidden><span class="ln"><span id="gName"></span>様専用のご予約ページです。</span><span class="ln">予約可能な日時のみ表示しております。</span><div class="prop" id="gProp" hidden></div></div>
+
+    <section class="card" id="secDate">
+      <div class="step"><span class="num">1</span>日にち</div>
+      <div class="days" id="days"><p class="loading">空き状況を読み込み中…</p></div>
+      <div class="step mt"><span class="num">2</span>時間</div>
+      <div class="times" id="times"><p class="hint">先に日にちを選んでください</p></div>
+    </section>
+
+    <section class="card">
+      <form id="f" novalidate>
+        <div id="guestFields" hidden>
+          <div class="step"><span class="num">3</span>お客様情報</div>
+          <label>お名前<span class="req">必須</span><input name="name" autocomplete="name" placeholder="例）川口 太郎"></label>
+          <label>電話番号<span class="req">必須</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="例）090-1234-5678"></label>
+          <label id="propField">ご内覧希望の物件<span class="req">必須</span><input name="property" placeholder="例）川口サカエコーポ"></label>
+        </div>
+        <details>
+          <summary>ご要望がございましたら何でもご記載ください（任意）</summary>
+          <textarea name="note" rows="3"></textarea>
+        </details>
+        <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="summary empty" id="summary">日時が未選択です</div>
+        <p class="err" id="err" role="alert"></p>
+        <button type="submit" id="submit" class="btn">この日時で予約する</button>
+      </form>
+    </section>
+  </main>
+</div>
+
+<section id="done" hidden>
+  <div class="check">✓</div>
+  <h1>ご内覧のご予約が確定しました</h1>
+  <p class="when" id="doneWhen"></p>
+  <p class="msg">待ち合わせ場所などの詳細は、担当の富重（携帯番号：<a href="tel:08067207555">080-6720-7555</a>）よりご連絡いたします。<br>よろしくお願い申し上げます。</p>
+</section>
+
+<footer>
+  <div class="fs" id="ftName">ハウスドゥ 鳩ヶ谷坂下町</div>
+  <div id="ftAddr">〒334-0003 埼玉県川口市坂下町3丁目32-21</div>
+  <div>TEL <a id="ftTel" href="tel:0482425180">048-242-5180</a>（営業時間 9:00〜18:00／火・水定休）</div>
+</footer>
+
+<script>
+{
+  const WD = ['日','月','火','水','木','金','土'];
+  const API = 'https://script.google.com/macros/s/AKfycbyUS1AyrtSvk3qhKDadeQK-IimDSAo5E-6HcFanFlFc4HVqUnjtOPpWX8TtrMFtAPNc/exec';
+  const state = { days: [], date: null, time: null, code: '', booked: false, property: '' };
+  const $ = id => document.getElementById(id);
+  const labelOf = (date, time) => {
+    const w = new Date(date + 'T12:00:00+09:00').getUTCDay();
+    return Number(date.slice(5,7)) + '月' + Number(date.slice(8,10)) + '日(' + WD[w] + ') ' + time + '〜';
+  };
+
+  const GET = { getConfig: 'config', getAvailability: 'availability', getCustomer: 'customer' };
+  function call(fn, arg) {
+    const opts = fn === 'book'
+      ? { method: 'POST', body: JSON.stringify({ action: 'book', form: arg }) }
+      : undefined;
+    const url = fn === 'book' ? API : API + '?action=' + GET[fn] + (arg ? '&code=' + encodeURIComponent(arg) : '') + (fn === 'getAvailability' ? '&kind=view' : '');
+    return fetch(url, opts).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+
+  function renderDays() {
+    const box = $('days');
+    box.innerHTML = '';
+    if (!state.days.length) { box.innerHTML = '<p class="hint">現在ご予約いただける日がありません。お電話でお問い合わせください。</p>'; return; }
+    state.days.forEach(d => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'day w' + d.w + (d.date === state.date ? ' on' : '');
+      b.disabled = d.slots.length === 0;
+      b.innerHTML = '<span class="md"></span><span class="wd"></span><span class="cnt"></span>';
+      b.children[0].textContent = d.md; b.children[1].textContent = d.wd;
+      b.children[2].textContent = d.slots.length ? '空きあり' : '満';
+      b.onclick = () => { state.date = d.date; state.time = null; renderDays(); renderTimes(); renderSummary(); };
+      box.appendChild(b);
+    });
+  }
+
+  function renderTimes() {
+    const box = $('times');
+    box.innerHTML = '';
+    const d = state.days.find(x => x.date === state.date);
+    if (!d) { box.innerHTML = '<p class="hint">先に日にちを選んでください</p>'; return; }
+    d.slots.forEach(t => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'time' + (t === state.time ? ' on' : '');
+      b.textContent = t + '〜';
+      b.onclick = () => { state.time = t; renderTimes(); renderSummary(); $('err').textContent = ''; };
+      box.appendChild(b);
+    });
+  }
+
+  function renderSummary() {
+    const s = $('summary');
+    if (state.date && state.time) { s.className = 'summary'; s.textContent = 'ご予約日時：' + labelOf(state.date, state.time); }
+    else { s.className = 'summary empty'; s.textContent = '日時が未選択です'; }
+  }
+
+  function load(keepDate) {
+    return call('getAvailability').then(r => {
+      state.days = r.days || [];
+      const still = keepDate && state.days.some(d => d.date === keepDate && d.slots.length);
+      if (!still) { const first = state.days.find(d => d.slots.length); state.date = first ? first.date : null; }
+      renderDays(); renderTimes(); renderSummary();
+    }).catch(() => { $('days').innerHTML = '<p class="hint">空き状況を読み込めませんでした。時間をおいて再度お開きください。</p>'; });
+  }
+
+  function setCustomer(c) {
+    if (c && c.name) {
+      $('greet').hidden = false; $('gName').textContent = String(c.name).replace(/[\s　]/g, ''); $('guestFields').hidden = true;
+      if (c.property) { $('gProp').hidden = false; $('gProp').textContent = '物件：' + c.property; }
+      if (c.booked) { state.booked = true; $('err').textContent = 'すでに ' + c.booked + ' でご予約いただいています。変更はお電話でご連絡ください。'; $('submit').disabled = true; }
+    } else {
+      state.code = ''; $('greet').hidden = !state.property; $('guestFields').hidden = false;
+    }
+  }
+
+  function initCustomer(code) {
+    state.code = code || '';
+    state.booked = false; $('submit').disabled = false; $('err').textContent = '';
+    if (!state.code) { setCustomer(null); return; }
+    call('getCustomer', state.code).then(setCustomer).catch(() => setCustomer(null));
+  }
+
+  $('f').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const f = ev.target, err = $('err');
+    if (state.booked) return;
+    const data = { kind: 'view', code: state.code, name: f.name.value.trim(), tel: f.tel.value.trim(), property: state.property || f.property.value.trim(), note: f.note.value.trim(), website: f.website.value, date: state.date, time: state.time };
+    if (!state.date || !state.time) { err.textContent = 'ご希望の日にちと時間を選んでください。'; $('secDate').scrollIntoView({ behavior: 'smooth' }); return; }
+    if (!$('guestFields').hidden) {
+      if (!data.name || !data.tel) { err.textContent = 'お名前と電話番号をご入力ください。'; return; }
+      if (!data.property) { err.textContent = 'ご内覧希望の物件をご入力ください。'; return; }
+      const digits = data.tel.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/\D/g, '');
+      if (digits.length < 10 || digits.length > 11) { err.textContent = '電話番号をご確認ください。'; return; }
+    }
+    err.textContent = '';
+    const btn = $('submit');
+    btn.disabled = true; btn.textContent = '予約しています…';
+    call('book', data).then(r => {
+      if (r && r.ok) {
+        $('main').hidden = true; $('done').hidden = false;
+        $('doneWhen').textContent = r.label || labelOf(data.date, data.time);
+        window.scrollTo(0, 0);
+        return;
+      }
+      err.textContent = (r && r.message) || '予約できませんでした。もう一度お試しください。';
+      if (r && r.reason === 'taken') load(state.date);
+    }).catch(() => { err.textContent = '通信エラーが発生しました。もう一度お試しください。'; })
+      .then(() => { btn.disabled = state.booked; btn.textContent = 'この日時で予約する'; });
+  });
+
+  call('getConfig').then(c => {
+    if (!c) return;
+    $('ftName').textContent = c.company; $('ftAddr').textContent = c.address;
+    $('ftTel').textContent = c.tel; $('ftTel').href = 'tel:' + String(c.tel).replace(/\D/g, '');
+  }).catch(() => {});
+
+  const qs = new URLSearchParams(location.search);
+  state.property = (qs.get('p') || '').trim().slice(0, 100);
+  if (state.property) { $('propField').hidden = true; $('greet').hidden = false; $('gName').parentNode.hidden = true; $('gProp').hidden = false; $('gProp').textContent = '物件：' + state.property; }
+  initCustomer(qs.get('c') || '');
+  load();
+}
+</script>
+</body>
+</html>
