@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>予約リンク作成｜ハウスドゥ 鳩ヶ谷坂下町</title>
+<title>予約リンク作成（訪問査定・内覧）｜ハウスドゥ 鳩ヶ谷坂下町</title>
 <style>
   :root{--navy:#004387;--blue:#006ac9;--blue-weak:#e8f1fb;--red:#e30b17;--ink:#202020;--sub:#555;--line:#d9dee5;--bg:#f6f6f6}
   *{box-sizing:border-box;min-width:0}
@@ -22,6 +22,8 @@
   input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
   .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
   .seg button{border:1px solid #c5ccd6;background:#fff;border-radius:8px;min-height:44px;font:inherit;font-size:14px;cursor:pointer}
+  .seg.mode{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 14px}
+  .seg.mode button{font-weight:700;font-size:15px;min-height:48px}
   .seg button.on{background:var(--blue-weak);border-color:var(--blue);color:var(--navy);font-weight:700}
   .btn{display:block;width:100%;border:0;border-radius:8px;background:var(--navy);color:#fff;font:inherit;font-size:17px;font-weight:700;padding:14px;cursor:pointer;text-align:center;text-decoration:none}
   .btn.light{background:#3b8ed8}.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--navy)}
@@ -35,15 +37,17 @@
 </style>
 </head>
 <body>
-<header>訪問査定 予約リンク作成（社内用）</header>
+<header>予約リンク作成（社内用）</header>
 <main>
+  <div class="seg mode" id="mode"><button type="button" class="on" data-k="">訪問査定（売り）</button><button type="button" data-k="view">内覧（買い）</button></div>
   <section class="card" id="input">
-    <h2>反響メールの内容を入力</h2>
+    <h2 id="inTitle">反響メールの内容を入力</h2>
     <p class="lead">お客様の専用リンクを作ります。お客様は日時を選ぶだけで予約できます。</p>
     <form id="f" novalidate>
       <label>お名前<span class="req">必須</span><input name="name" placeholder="例）川口 太郎"></label>
       <label>電話番号<span class="opt">SMS送信に使用</span><input name="tel" type="tel" inputmode="tel" placeholder="例）090-1234-5678"></label>
-      <div style="margin:0 0 14px;font-size:14px;font-weight:700">物件種別<span class="opt">任意</span>
+      <label id="propRow" hidden>物件名<span class="req">必須</span><input name="property" placeholder="例）川口サカエコーポ"></label>
+      <div id="typeRow" style="margin:0 0 14px;font-size:14px;font-weight:700">物件種別<span class="opt">任意</span>
         <div class="seg" id="seg"><button type="button">マンション</button><button type="button">一戸建て</button><button type="button">土地</button><button type="button">その他</button></div>
       </div>
       <label>物件所在地<span class="opt">任意</span><input name="address" placeholder="例）川口市坂下町3-32-21"></label>
@@ -55,7 +59,8 @@
   </section>
 
   <section class="card" id="result" hidden>
-    <h2><span id="rName"></span> 様のSMS文面</h2>
+    <h2><span id="rName"></span> 様への文面</h2>
+    <p class="lead" id="rUrl" style="word-break:break-all"></p>
     <p class="lead">必要なら文面を直してから送ってください。</p>
     <textarea id="sms" rows="9"></textarea>
     <p class="ok" id="copied"></p>
@@ -72,11 +77,21 @@
   const $ = id => document.getElementById(id);
   const API = 'https://script.google.com/macros/s/AKfycbyUS1AyrtSvk3qhKDadeQK-IimDSAo5E-6HcFanFlFc4HVqUnjtOPpWX8TtrMFtAPNc/exec';
   const key = new URLSearchParams(location.search).get('k') || '';
-  let type = '', lastTel = '';
+  let type = '', lastTel = '', kind = '';
   fetch(API + '?action=sheet&k=' + encodeURIComponent(key)).then(r => r.json()).then(r => {
     if (r && r.url) { $('sheet').href = r.url; $('sheet').hidden = false; }
     else { $('err').textContent = 'このページのURLが正しくありません。ブックマークしたURLから開き直してください。'; }
   }).catch(() => {});
+
+  $('mode').addEventListener('click', e => {
+    if (e.target.tagName !== 'BUTTON') return;
+    kind = e.target.dataset.k;
+    [...$('mode').children].forEach(b => b.classList.toggle('on', b === e.target));
+    $('propRow').hidden = !kind; $('typeRow').hidden = !!kind;
+    $('inTitle').textContent = kind ? '内覧の反響内容を入力' : '反響メールの内容を入力';
+    $('make').textContent = kind ? '専用リンクと文面を作る' : '専用リンクとSMS文面を作る';
+    $('result').hidden = true; $('input').hidden = false;
+  });
 
   $('seg').addEventListener('click', e => {
     if (e.target.tagName !== 'BUTTON') return;
@@ -88,20 +103,21 @@
   function setOpen(tel) {
     $('open').href = 'sms:' + tel + (isIOS ? '&' : '?') + 'body=' + encodeURIComponent($('sms').value);
   }
-  function resetBtn() { $('make').disabled = false; $('make').textContent = '専用リンクとSMS文面を作る'; }
+  function resetBtn() { $('make').disabled = false; $('make').textContent = kind ? '専用リンクと文面を作る' : '専用リンクとSMS文面を作る'; }
 
   $('f').addEventListener('submit', ev => {
     ev.preventDefault();
     const f = ev.target;
-    const data = { name: f.name.value.trim(), tel: f.tel.value.trim(), type, address: f.address.value.trim(), email: f.email.value.trim(), memo: f.memo.value.trim() };
+    const data = { kind, property: f.property.value.trim(), name: f.name.value.trim(), tel: f.tel.value.trim(), type: kind ? '' : type, address: f.address.value.trim(), email: f.email.value.trim(), memo: f.memo.value.trim() };
     if (!data.name) { $('err').textContent = 'お名前を入力してください。'; return; }
+    if (kind && !data.property) { $('err').textContent = '物件名を入力してください。'; return; }
     $('err').textContent = '';
     $('make').disabled = true; $('make').textContent = '作成中…';
     fetch(API, { method: 'POST', body: JSON.stringify({ action: 'createLink', key, form: data }) }).then(r => r.json()).then(r => {
       resetBtn();
       if (!r || !r.ok) { $('err').textContent = (r && r.message) || '作成できませんでした。'; return; }
       $('rName').textContent = data.name;
-      $('sms').value = r.sms; lastTel = r.tel || ''; setOpen(lastTel);
+      $('sms').value = r.sms; lastTel = r.tel || ''; setOpen(lastTel); $('rUrl').textContent = 'リンク：' + r.url;
       $('input').hidden = true; $('result').hidden = false; $('copied').textContent = '';
       window.scrollTo(0, 0);
     }).catch(() => {
